@@ -17,7 +17,7 @@ latest_msg = {
     "device": None
 }
 
-ROBX_ENDPOINT = "http://71.62.75.141:5000/latest-midi"
+ROBX_ENDPOINT = "http://localhost:5000/latest-midi"
 midi_queue = SimpleQueue()
 
 @app.get("/")
@@ -97,3 +97,4 @@ for name in mido.get_input_names():
     loop = asyncio.new_event_loop()
     threading.Thread(target=start_loop, args=(loop,), daemon=True).start()
     threading.Thread(target=listen_to_device, args=(name,), daemon=True).start()
+
